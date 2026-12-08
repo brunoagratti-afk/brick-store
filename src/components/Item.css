@@ -1,0 +1,121 @@
+.product-card {
+  background-color: var(--color-white);
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+  position: relative;
+  background-color: var(--color-white);
+  padding: 40px 20px 20px;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.product-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: #f0f0f0;
+  color: #555555;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+  border-top: 1px solid #eeeeee;
+}
+
+.product-card .product-name {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-dark);
+  margin-bottom: 6px;
+}
+
+.product-code {
+  font-size: 12px;
+  color: #888888;
+  margin-bottom: 14px;
+}
+
+.product-card .product-description {
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.product-bottom {
+  margin-top: auto;
+}
+
+.product-card .product-price {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--color-dark);
+  margin-bottom: 8px;
+}
+
+.product-card .product-stock {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.product-card .in-stock {
+  color: #15803d;
+}
+
+.product-card .out-of-stock {
+  color: var(--color-secondary);
+}
+
+.product-button {
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  padding: 14px 16px;
+  background-color: var(--color-primary);
+  color: var(--color-dark);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.product-button:hover {
+  background-color: #e6bf00;
+}
+
+@media (max-width: 600px) {
+  .product-image {
+    height: 200px;
+  }
+
+  .product-info {
+    padding: 16px;
+  }
+}
