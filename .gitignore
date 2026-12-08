@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Archivos de compilación
+dist/
+dist-ssr/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archivos locales
+*.local

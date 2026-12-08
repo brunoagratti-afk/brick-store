@@ -1,0 +1,27 @@
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  background-color: #ffd500;
+}
+
+.home h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 900;
+  color: #191919;
+}
+
+.home h2 {
+  font-size: 1.8rem;
+  color: #d92328;
+  margin: 10px 0;
+}
+
+.home p {
+  font-size: 1.2rem;
+  color: #191919;
+}
