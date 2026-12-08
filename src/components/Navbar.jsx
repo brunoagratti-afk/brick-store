@@ -1,12 +1,13 @@
+import { Link, NavLink } from 'react-router-dom'
 import CartWidget from './CartWidget'
 import './Navbar.css'
 
 const categories = [
-  'Star Wars',
-  'Ninjago',
-  'Technic',
-  'Marvel',
-  'City'
+  { id: 'star-wars', name: 'Star Wars' },
+  { id: 'ninjago', name: 'Ninjago' },
+  { id: 'technic', name: 'Technic' },
+  { id: 'marvel', name: 'Marvel' },
+  { id: 'city', name: 'City' }
 ]
 
 function Navbar() {
@@ -18,7 +19,8 @@ function Navbar() {
 
       <div className="navbar">
         <div className="navbar-content">
-          <div className="brand">
+
+          <Link to="/" className="brand">
             <div className="brand-icon">
               <span></span>
               <span></span>
@@ -26,24 +28,39 @@ function Navbar() {
             </div>
 
             <div className="brand-text">
-              <span className="brand-name">BRICK STORE</span>
-              <span className="brand-slogan">CONSTRUÍ TU MUNDO</span>
-            </div>
-          </div>
+              <span className="brand-name">
+                BRICK STORE
+              </span>
 
-          <CartWidget />
+              <span className="brand-slogan">
+                CONSTRUÍ TU MUNDO
+              </span>
+            </div>
+          </Link>
+
+          <Link to="/cart" aria-label="Ver carrito">
+            <CartWidget />
+          </Link>
+
         </div>
       </div>
 
       <nav className="category-nav" aria-label="Categorías">
         <ul className="category-list">
+
           {categories.map((category) => (
-            <li key={category}>
-              <button type="button" className="category-link">
-                {category}
-              </button>
+            <li key={category.id}>
+              <NavLink
+                to={`/category/${category.id}`}
+                className={({ isActive }) =>
+                  `category-link ${isActive ? 'active' : ''}`
+                }
+              >
+                {category.name}
+              </NavLink>
             </li>
           ))}
+
         </ul>
       </nav>
     </header>

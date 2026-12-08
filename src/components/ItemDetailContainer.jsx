@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react'
+import { useParams, Link } from 'react-router-dom'
 import { getProductById } from '../mock/asyncMock'
 import ItemDetail from './ItemDetail'
 import './ItemDetailContainer.css'
 
-function ItemDetailContainer({ productId }) {
+function ItemDetailContainer() {
+  const { id: productId } = useParams()
+
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -42,6 +45,11 @@ function ItemDetailContainer({ productId }) {
 
   return (
     <section className="detail-container">
+
+      <Link to="/" className="back-link">
+        ← Volver al catálogo
+      </Link>
+
       {loading ? (
         <div className="loading-container" role="status">
           <div className="loader"></div>

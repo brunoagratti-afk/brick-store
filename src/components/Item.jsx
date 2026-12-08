@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './Item.css'
 
 const categoryNames = {
@@ -16,12 +17,14 @@ function Item({ product }) {
           {categoryNames[product.category]}
         </span>
 
-        <img
-          src={product.img}
-          alt={product.name}
-          className="product-image"
-          loading="lazy"
-        />
+        <Link to={`/item/${product.id}`}>
+          <img
+            src={product.img}
+            alt={product.name}
+            className="product-image"
+            loading="lazy"
+          />
+        </Link>
       </div>
 
       <div className="product-info">
@@ -50,12 +53,12 @@ function Item({ product }) {
               : 'Sin stock'}
           </p>
 
-          <button
-            type="button"
+          <Link
+            to={`/item/${product.id}`}
             className="product-button"
           >
             Ver detalle
-          </button>
+          </Link>
         </div>
       </div>
     </article>

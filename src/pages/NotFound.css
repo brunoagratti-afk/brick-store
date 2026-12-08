@@ -1,0 +1,30 @@
+.not-found {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 20px;
+}
+
+.not-found-code {
+  font-size: clamp(6rem, 20vw, 12rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-primary);
+  -webkit-text-stroke: 2px var(--color-dark);
+}
+
+.not-found h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 900;
+  color: var(--color-dark);
+}
+
+.not-found p {
+  max-width: 450px;
+  color: #666666;
+  line-height: 1.6;
+}

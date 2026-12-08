@@ -159,3 +159,15 @@ export function getProductById(productId) {
     }, 800)
   })
 }
+
+export function getProductsByCategory(categoryId) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const filteredProducts = products.filter(
+        (product) => product.category === categoryId
+      )
+
+      resolve(filteredProducts)
+    }, 1000)
+  })
+}

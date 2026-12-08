@@ -112,3 +112,18 @@
     padding: 16px;
   }
 }
+
+.product-button {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+.product-image-container a {
+  display: block;
+}
+
+.product-button:focus-visible {
+  outline: 2px solid var(--color-dark);
+  outline-offset: 3px;
+}

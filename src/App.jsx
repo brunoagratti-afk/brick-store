@@ -1,21 +1,51 @@
-import Navbar from './components/Navbar'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+import Layout from './components/Layout'
+import ItemListContainer from './components/ItemListContainer'
 import ItemDetailContainer from './components/ItemDetailContainer'
-import './components/ItemListContainer.css'
+
+import Home from './pages/Home'
+import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import NotFound from './pages/NotFound'
+
 import './App.css'
 
 function App() {
   return (
-    <div className="app">
-      <Navbar />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
 
-      <main className="main-content">
-<ItemDetailContainer productId="75375" />
-      </main>
+          <Route index element={<Home />} />
 
-      <footer className="footer">
-        <p>© 2026 Brick Store · Proyecto académico</p>
-      </footer>
-    </div>
+          <Route
+            path="category/:id"
+            element={
+              <ItemListContainer greeting="Explorá nuestros productos" />
+            }
+          />
+
+          <Route
+            path="item/:id"
+            element={<ItemDetailContainer />}
+          />
+
+          <Route path="cart" element={<Cart />} />
+
+          <Route path="checkout" element={<Checkout />} />
+
+          <Route path="login" element={<Login />} />
+
+          <Route path="register" element={<Register />} />
+
+          <Route path="*" element={<NotFound />} />
+
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

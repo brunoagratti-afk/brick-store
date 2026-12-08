@@ -1,9 +1,23 @@
 import { useState, useEffect } from 'react'
-import { getProducts } from '../mock/asyncMock'
+import { useParams } from 'react-router-dom'
+import {
+  getProducts,
+  getProductsByCategory
+} from '../mock/asyncMock'
 import ItemList from './ItemList'
 import './ItemListContainer.css'
 
+const categoryNames = {
+  'star-wars': 'Star Wars',
+  ninjago: 'Ninjago',
+  technic: 'Technic',
+  marvel: 'Marvel',
+  city: 'City'
+}
+
 function ItemListContainer({ greeting }) {
+  const { id: categoryId } = useParams()
+
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -12,8 +26,13 @@ function ItemListContainer({ greeting }) {
     let active = true
 
     async function loadProducts() {
+      setLoading(true)
+      setError(null)
+
       try {
-        const products = await getProducts()
+        const products = categoryId
+          ? await getProductsByCategory(categoryId)
+          : await getProducts()
 
         if (active) {
           setItems(products)
@@ -34,13 +53,21 @@ function ItemListContainer({ greeting }) {
     return () => {
       active = false
     }
-  }, [])
+  }, [categoryId])
+
+  const title = categoryId
+    ? categoryNames[categoryId] || 'Categoría no disponible'
+    : greeting
 
   return (
     <section className="catalog-container">
-      <h1>{greeting}</h1>
+      <h1>{title}</h1>
 
-      <p>Encontrá tu próxima aventura de construcción.</p>
+      <p>
+        {categoryId
+          ? 'Descubrí todos los sets de esta colección.'
+          : 'Encontrá tu próxima aventura de construcción.'}
+      </p>
 
       {loading ? (
         <div className="loading-container" role="status">
@@ -53,7 +80,7 @@ function ItemListContainer({ greeting }) {
         </div>
       ) : items.length === 0 ? (
         <div className="empty-message">
-          No hay productos disponibles.
+          No hay productos disponibles en esta categoría.
         </div>
       ) : (
         <>
