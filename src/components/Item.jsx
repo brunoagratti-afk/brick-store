@@ -33,10 +33,6 @@ function Item({ product }) {
           Set LEGO #{product.id}
         </span>
 
-        <p className="product-description">
-          {product.description}
-        </p>
-
         <div className="product-bottom">
           <p className="product-price">
             $ {product.price.toLocaleString('es-UY')}
@@ -50,7 +46,7 @@ function Item({ product }) {
             }`}
           >
             {product.stock > 0
-              ? `${product.stock} unidades disponibles`
+              ? 'Disponible'
               : 'Sin stock'}
           </p>
 

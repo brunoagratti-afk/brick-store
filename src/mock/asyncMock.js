@@ -143,3 +143,19 @@ export function getProducts() {
     }, 2000)
   })
 }
+
+export function getProductById(productId) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const product = products.find(
+        (item) => item.id === String(productId)
+      )
+
+      if (product) {
+        resolve(product)
+      } else {
+        reject(new Error('Producto no encontrado.'))
+      }
+    }, 800)
+  })
+}

@@ -1,0 +1,21 @@
+.detail-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.detail-container .loading-container {
+  min-height: 400px;
+}
+
+.detail-container .error-message,
+.detail-container .empty-message {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .detail-container {
+    padding: 24px 16px 40px;
+  }
+}
