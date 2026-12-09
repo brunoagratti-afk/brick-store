@@ -1,8 +1,14 @@
+import { useCart } from '../context/useCart'
 import './CartWidget.css'
 
 function CartWidget() {
+  const { totalItems } = useCart()
+
   return (
-    <div className="cart-widget" aria-label="Carrito: 0 productos">
+    <div
+      className="cart-widget"
+      aria-label={`Carrito: ${totalItems} productos`}
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="28"
@@ -20,7 +26,9 @@ function CartWidget() {
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
       </svg>
 
-      <span className="cart-count">0</span>
+      <span className="cart-count">
+        {totalItems}
+      </span>
     </div>
   )
 }

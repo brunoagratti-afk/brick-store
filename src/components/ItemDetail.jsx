@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { useCart } from '../context/useCart'
 import ItemCount from './ItemCount'
 import './ItemDetail.css'
 
@@ -11,11 +13,29 @@ const categoryNames = {
 }
 
 function ItemDetail({ product }) {
+  const { addItem, getItemQuantity } = useCart()
   const [message, setMessage] = useState('')
 
+  const quantityInCart = getItemQuantity(product.id)
+
+  const availableStock = Math.max(
+    0,
+    product.stock - quantityInCart
+  )
+
   function handleAdd(quantity) {
+    if (
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > availableStock
+    ) {
+      return
+    }
+
+    addItem(product, quantity)
+
     setMessage(
-      `Seleccionaste ${quantity} unidad(es). El carrito estará disponible próximamente.`
+      `Agregaste ${quantity} unidad(es) al carrito correctamente.`
     )
   }
 
@@ -89,17 +109,48 @@ function ItemDetail({ product }) {
           </dl>
         </div>
 
-        <ItemCount
-          key={product.id}
-          stock={product.stock}
-          price={product.price}
-          onAdd={handleAdd}
-        />
+        {quantityInCart > 0 && (
+          <div className="cart-stock-info">
+            Ya tenés {quantityInCart} unidad(es) de
+            este producto en tu carrito.
+          </div>
+        )}
+
+        {availableStock > 0 ? (
+          <ItemCount
+            key={`${product.id}-${availableStock}`}
+            stock={availableStock}
+            price={product.price}
+            onAdd={handleAdd}
+          />
+        ) : (
+          <button
+            type="button"
+            className="add-to-cart-button"
+            disabled
+          >
+            {product.stock === 0
+              ? 'Producto agotado'
+              : 'Alcanzaste el stock disponible'}
+          </button>
+        )}
 
         {message && (
           <p className="detail-message" role="status">
             {message}
           </p>
+        )}
+
+        {quantityInCart > 0 && (
+          <div className="detail-actions">
+            <Link to="/cart" className="view-cart-button">
+              Ver mi carrito
+            </Link>
+
+            <Link to="/" className="continue-shopping">
+              Seguir comprando
+            </Link>
+          </div>
         )}
       </div>
     </article>
