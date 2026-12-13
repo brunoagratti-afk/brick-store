@@ -4,6 +4,13 @@ Brick Store es un proyecto académico de e-commerce
 dedicado a la venta de sets LEGO y coleccionables,
 desarrollado con React y Firebase.
 
+## Demo en producción
+
+La aplicación se encuentra desplegada en Vercel
+y conectada a Firebase.
+
+[Acceder a Brick Store](https://brick-store-eight.vercel.app)
+
 ## Tecnologías utilizadas
 
 - React 19
