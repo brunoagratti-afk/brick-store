@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { getProductById } from '../mock/asyncMock'
+import { getProductById } from '../services/productService'
 import ItemDetail from './ItemDetail'
 import './ItemDetailContainer.css'
 

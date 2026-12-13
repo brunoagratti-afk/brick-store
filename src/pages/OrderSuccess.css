@@ -1,0 +1,153 @@
+.order-success-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 60px 24px;
+}
+
+.order-success-card {
+  width: 100%;
+  max-width: 600px;
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 16px;
+  padding: 48px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.order-success-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 24px;
+  background-color: #dcfce7;
+  color: #15803d;
+  border-radius: 50%;
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.order-success-label {
+  display: block;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.order-success-card h1 {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 900;
+  color: #191919;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.order-success-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #666666;
+  margin-bottom: 28px;
+}
+
+.order-id-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 16px;
+  background-color: #fff8d6;
+  border: 1px dashed #d8b400;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.order-id-box span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #665500;
+  letter-spacing: 1px;
+}
+
+.order-id-box strong {
+  font-size: 18px;
+  color: #191919;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.order-success-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.order-success-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: #666666;
+}
+
+.order-success-details strong {
+  color: #191919;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.order-success-details .order-success-total {
+  border-top: 1px solid #dddddd;
+  padding-top: 20px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.order-success-total strong {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.order-home-button {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background-color: #ffd500;
+  color: #191919;
+  border-radius: 8px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  transition: background-color 0.2s;
+}
+
+.order-home-button:hover {
+  background-color: #e6bf00;
+}
+
+@media (max-width: 480px) {
+  .order-success-page {
+    padding: 32px 16px;
+  }
+
+  .order-success-card {
+    padding: 28px 20px;
+  }
+
+  .order-id-box strong {
+    font-size: 14px;
+  }
+
+  .order-success-total strong {
+    font-size: 22px;
+  }
+}

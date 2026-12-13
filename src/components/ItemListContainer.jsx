@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import {
   getProducts,
   getProductsByCategory
-} from '../mock/asyncMock'
+} from '../services/productService'
 import ItemList from './ItemList'
 import './ItemListContainer.css'
 
